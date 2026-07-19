@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Meeting Room | CollabMeet AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="meeting-container">
+
+    <h1>🎥 CollabMeet AI</h1>
+
+    <h3>Meeting ID</h3>
+    <h2 id="roomID">{{ room }}</h2>
+
+    <div class="video-grid">
+        <video id="localVideo" autoplay muted playsinline></video>
+        <video id="remoteVideo" autoplay playsinline></video>
+    </div>
+
+    <button id="joinBtn">
+        Join Meeting
+    </button>
+
+    <div class="controls">
+        <button id="toggleCamera">
+            📷 Camera OFF
+        </button>
+
+        <button id="micBtn">
+            🎤 Mute
+        </button>
+
+        <button id="endCall">
+            ❌ End Call
+        </button>
+    </div>
+
+</div>
+
+<!-- Socket.io must load first - webrtc.js calls io() as soon as it runs -->
+<script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+<script src="{{ url_for('static', filename='webrtc.js') }}"></script>
+<script src="{{ url_for('static', filename='meeting.js') }}"></script>
+
+</body>
+
+</html>

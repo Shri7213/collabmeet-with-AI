@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Meeting Room | CollabMeet AI</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+        <span class="navbar-brand mb-0">🚀 CollabMeet AI</span>
+        <span class="text-light">
+            Room: <strong id="roomID">{{ room }}</strong>
+        </span>
+    </div>
+</nav>
+
+<div class="container mt-4">
+
+    <h2 class="text-center mb-4">Real-Time Video Conferencing Platform</h2>
+
+    <div class="row justify-content-center g-3">
+        <div class="col-md-5">
+            <p class="text-center fw-bold">You</p>
+            <video id="localVideo" autoplay playsinline muted class="w-100 rounded bg-dark"></video>
+        </div>
+
+        <div class="col-md-5">
+            <p class="text-center fw-bold">Remote</p>
+            <video id="remoteVideo" autoplay playsinline class="w-100 rounded bg-dark"></video>
+        </div>
+    </div>
+
+    <div class="text-center mt-4 d-flex gap-2 justify-content-center flex-wrap">
+        <button id="joinBtn" class="btn btn-primary btn-lg">
+            Join Call
+        </button>
+        <button id="toggleCamera" class="btn btn-outline-light btn-lg">
+            📷 Camera OFF
+        </button>
+        <button id="micBtn" class="btn btn-outline-light btn-lg">
+            🎤 Mute
+        </button>
+        <button id="endCall" class="btn btn-danger btn-lg">
+            ❌ End Call
+        </button>
+    </div>
+
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="{{ url_for('static', filename='webrtc.js') }}"></script>
+<script src="{{ url_for('static', filename='meeting.js') }}"></script>
+
+</body>
+</html>
